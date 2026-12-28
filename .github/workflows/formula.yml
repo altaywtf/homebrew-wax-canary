@@ -1,0 +1,23 @@
+name: Update canary formula
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Latest stable CLI version without v
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: canary-formula-${{ github.ref }}
+  queue: max
+
+jobs:
+  delivery:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      attestations: read
+    uses: uinaf/.github/.github/workflows/review-formula.yml@0c1d070bc54ce2d7786c6db30fc07289f69d1fe5
+    with:
+      version: ${{ inputs.version }}
