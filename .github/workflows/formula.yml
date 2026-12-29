@@ -18,6 +18,6 @@ jobs:
     permissions:
       contents: write
       attestations: read
-    uses: uinaf/.github/.github/workflows/review-formula.yml@0c1d070bc54ce2d7786c6db30fc07289f69d1fe5
+    uses: uinaf/.github/.github/workflows/review-formula.yml@26e9a54a10f63b401f495f2ea224440b25d60d89
     with:
       version: ${{ inputs.version }}
