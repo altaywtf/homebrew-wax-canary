@@ -27,6 +27,7 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           stable: true
+      - run: sh trial/test-archive.sh
       - run: bash trial/release.sh
         env:
           GH_TOKEN: ${{ github.token }}

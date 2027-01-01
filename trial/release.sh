@@ -1,4 +1,5 @@
 set -euo pipefail
+. "$(dirname "$0")/archive.sh"
 case "$(uname -sm)" in
   'Darwin arm64') target=macos-arm64 ;;
   'Linux x86_64') target=linux-x64 ;;
@@ -34,7 +35,5 @@ brew test "$formula"
 actual=$("$installed" --target)
 printf 'Installed target: %s\n' "$actual"
 test "$actual" = "$target"
-if [[ "$version" != 0.5.0 ]]; then
-  test "$("$installed" --archive)" = "$archive"
-fi
+check_archive "$installed" "$archive"
 shasum -a 256 "$work/$archive" "$installed"
